@@ -14,44 +14,51 @@ class AppConstants {
   static const String bundleId = 'com.eggsoft.eggstock';
 
   // ==================== Colors ====================
+  // Professional, trustworthy color scheme for financial applications
 
-  /// RS Score colors based on score ranges
+  /// Primary brand color - Professional navy blue
+  static const Color primaryColor = Color(0xFF1A365D); // Deep navy
+  static const Color primaryColorLight = Color(0xFF2D4A70); // Lighter navy
+  static const Color accentColor = Color(0xFF0F4C81); // Rich blue
+
+  /// RS Score colors - More subdued and professional
   /// Following the spec: 90+: Green, 80-89: Blue, 70-79: Gray
-  static const Color rsScoreExcellent = Color(0xFF4CAF50); // 90-99: Green
-  static const Color rsScoreGood = Color(0xFF2196F3); // 80-89: Blue
-  static const Color rsScoreFair = Color(0xFF9E9E9E); // 70-79: Gray
-  static const Color rsScorePoor = Color(0xFFBDBDBD); // Below 70: Light Gray
+  static const Color rsScoreExcellent = Color(0xFF16A34A); // 90-99: Professional green
+  static const Color rsScoreGood = Color(0xFF0F4C81); // 80-89: Professional blue
+  static const Color rsScoreFair = Color(0xFF64748B); // 70-79: Slate gray
+  static const Color rsScorePoor = Color(0xFF94A3B8); // Below 70: Light slate
 
-  /// Korean stock market convention colors
+  /// Korean stock market convention colors - More refined
   /// RED = Positive (price increase)
   /// BLUE = Negative (price decrease)
-  static const Color pricePositive = Color(0xFFFF5252); // Korean Red
-  static const Color priceNegative = Color(0xFF448AFF); // Korean Blue
-  static const Color priceNeutral = Color(0xFF9E9E9E); // Gray
+  static const Color pricePositive = Color(0xFFDC2626); // Refined red
+  static const Color priceNegative = Color(0xFF2563EB); // Refined blue
+  static const Color priceNeutral = Color(0xFF6B7280); // Neutral gray
 
-  /// Momentum quality colors
-  static const Color momentumExcellent = Color(0xFF4CAF50); // Green
-  static const Color momentumGood = Color(0xFF8BC34A); // Light Green
-  static const Color momentumFair = Color(0xFFFF9800); // Orange
-  static const Color momentumPoor = Color(0xFF9E9E9E); // Gray
+  /// Momentum quality colors - Professional palette
+  static const Color momentumExcellent = Color(0xFF16A34A); // Deep green
+  static const Color momentumGood = Color(0xFF65A30D); // Olive green
+  static const Color momentumFair = Color(0xFFEA580C); // Refined orange
+  static const Color momentumPoor = Color(0xFF64748B); // Slate
 
-  /// Market badge colors
-  static const Color marketKOSPI = Color(0xFF1976D2); // Dark Blue
-  static const Color marketKOSDAQ = Color(0xFFE91E63); // Pink
-  static const Color marketKONEX = Color(0xFF9C27B0); // Purple
+  /// Market badge colors - More muted
+  static const Color marketKOSPI = Color(0xFF0F4C81); // Professional blue
+  static const Color marketKOSDAQ = Color(0xFF7C3AED); // Refined purple
+  static const Color marketKONEX = Color(0xFF059669); // Teal
 
-  /// General UI colors
+  /// General UI colors - Clean and professional
   static const Color cardBackground = Color(0xFFFFFFFF);
-  static const Color backgroundColor = Color(0xFFF5F5F5);
-  static const Color dividerColor = Color(0xFFE0E0E0);
-  static const Color textPrimary = Color(0xFF212121);
-  static const Color textSecondary = Color(0xFF757575);
-  static const Color textHint = Color(0xFF9E9E9E);
+  static const Color backgroundColor = Color(0xFFF8FAFC); // Slightly blue-tinted gray
+  static const Color dividerColor = Color(0xFFE2E8F0);
+  static const Color textPrimary = Color(0xFF0F172A); // Deep slate
+  static const Color textSecondary = Color(0xFF475569); // Medium slate
+  static const Color textHint = Color(0xFF94A3B8); // Light slate
 
-  /// Warning colors
-  static const Color warningColor = Color(0xFFFFC107); // Amber
-  static const Color errorColor = Color(0xFFF44336); // Red
-  static const Color successColor = Color(0xFF4CAF50); // Green
+  /// Status colors - Professional and trustworthy
+  static const Color warningColor = Color(0xFFD97706); // Amber
+  static const Color errorColor = Color(0xFFDC2626); // Red
+  static const Color successColor = Color(0xFF16A34A); // Green
+  static const Color infoColor = Color(0xFF0F4C81); // Blue
 
   // ==================== Typography ====================
 
@@ -83,22 +90,22 @@ class AppConstants {
   static const double listItemVerticalPadding = 12.0;
   static const double listItemHorizontalPadding = 16.0;
 
-  /// Card spacing
+  /// Card spacing - Professional and refined
   static const double cardPadding = 16.0;
   static const double cardMargin = 8.0;
-  static const double cardElevation = 2.0;
-  static const double cardBorderRadius = 12.0;
+  static const double cardElevation = 0.5; // Very subtle elevation for professional look
+  static const double cardBorderRadius = 8.0; // Less rounded for corporate feel
 
   /// Section spacing
   static const double sectionSpacing = 16.0;
 
   // ==================== Dimensions ====================
 
-  /// Border radius
+  /// Border radius - More conservative for professional look
   static const double borderRadiusSmall = 4.0;
-  static const double borderRadiusMedium = 8.0;
-  static const double borderRadiusLarge = 12.0;
-  static const double borderRadiusXLarge = 16.0;
+  static const double borderRadiusMedium = 6.0;
+  static const double borderRadiusLarge = 8.0;
+  static const double borderRadiusXLarge = 12.0;
 
   /// Icon sizes
   static const double iconSizeSmall = 16.0;

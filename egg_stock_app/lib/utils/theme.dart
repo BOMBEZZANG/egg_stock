@@ -17,10 +17,10 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
 
-      // Color Scheme
+      // Color Scheme - Professional palette
       colorScheme: ColorScheme.light(
-        primary: AppConstants.rsScoreGood,
-        secondary: AppConstants.rsScoreExcellent,
+        primary: AppConstants.primaryColor,
+        secondary: AppConstants.accentColor,
         surface: AppConstants.cardBackground,
         error: AppConstants.errorColor,
         onPrimary: Colors.white,
@@ -32,17 +32,20 @@ class AppTheme {
       // Scaffold
       scaffoldBackgroundColor: AppConstants.backgroundColor,
 
-      // AppBar
+      // AppBar - Professional and refined
       appBarTheme: AppBarTheme(
         elevation: 0,
         centerTitle: false,
         backgroundColor: Colors.white,
         foregroundColor: AppConstants.textPrimary,
         systemOverlayStyle: SystemUiOverlayStyle.dark,
+        shadowColor: AppConstants.dividerColor,
+        surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
           color: AppConstants.textPrimary,
-          fontSize: AppConstants.fontSizeTitle,
-          fontWeight: AppConstants.fontWeightBold,
+          fontSize: 19.0,
+          fontWeight: FontWeight.w600,
+          letterSpacing: -0.5,
         ),
         iconTheme: IconThemeData(
           color: AppConstants.textPrimary,
@@ -50,14 +53,19 @@ class AppTheme {
         ),
       ),
 
-      // Card
+      // Card - Professional with subtle border
       cardTheme: CardThemeData(
         elevation: AppConstants.cardElevation,
         margin: EdgeInsets.all(AppConstants.cardMargin),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
+          side: BorderSide(
+            color: AppConstants.dividerColor,
+            width: 1.0,
+          ),
         ),
         color: AppConstants.cardBackground,
+        surfaceTintColor: Colors.transparent,
       ),
 
       // Text Theme
@@ -123,37 +131,45 @@ class AppTheme {
         space: AppConstants.paddingLarge,
       ),
 
-      // Chip
+      // Chip - Professional style
       chipTheme: ChipThemeData(
-        backgroundColor: Colors.grey[200],
-        selectedColor: AppConstants.rsScoreGood,
-        disabledColor: Colors.grey[300],
+        backgroundColor: const Color(0xFFF1F5F9),
+        selectedColor: AppConstants.accentColor,
+        disabledColor: const Color(0xFFE2E8F0),
         labelStyle: TextStyle(
           fontSize: AppConstants.fontSizeCaption,
-          fontWeight: AppConstants.fontWeightMedium,
+          fontWeight: FontWeight.w500,
         ),
         padding: EdgeInsets.symmetric(
-          horizontal: AppConstants.paddingSmall,
+          horizontal: AppConstants.paddingMedium,
           vertical: AppConstants.paddingXSmall,
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppConstants.borderRadiusMedium),
+          borderRadius: BorderRadius.circular(AppConstants.borderRadiusSmall),
+          side: BorderSide(
+            color: AppConstants.dividerColor,
+            width: 1.0,
+          ),
         ),
       ),
 
-      // Button
+      // Button - Professional and refined
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           padding: EdgeInsets.symmetric(
             horizontal: AppConstants.paddingXLarge,
-            vertical: AppConstants.paddingMedium,
+            vertical: AppConstants.paddingMedium + 2,
           ),
+          elevation: 0,
+          backgroundColor: AppConstants.primaryColor,
+          foregroundColor: Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppConstants.borderRadiusMedium),
           ),
           textStyle: TextStyle(
             fontSize: AppConstants.fontSizeBody,
-            fontWeight: AppConstants.fontWeightSemiBold,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.3,
           ),
         ),
       ),
@@ -162,14 +178,20 @@ class AppTheme {
         style: OutlinedButton.styleFrom(
           padding: EdgeInsets.symmetric(
             horizontal: AppConstants.paddingXLarge,
-            vertical: AppConstants.paddingMedium,
+            vertical: AppConstants.paddingMedium + 2,
+          ),
+          foregroundColor: AppConstants.primaryColor,
+          side: BorderSide(
+            color: AppConstants.dividerColor,
+            width: 1.5,
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppConstants.borderRadiusMedium),
           ),
           textStyle: TextStyle(
             fontSize: AppConstants.fontSizeBody,
-            fontWeight: AppConstants.fontWeightSemiBold,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.3,
           ),
         ),
       ),
@@ -187,30 +209,36 @@ class AppTheme {
         ),
       ),
 
-      // Input Decoration
+      // Input Decoration - Professional with borders
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: Colors.grey[100],
+        fillColor: Colors.white,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppConstants.borderRadiusMedium),
-          borderSide: BorderSide.none,
+          borderSide: BorderSide(
+            color: AppConstants.dividerColor,
+            width: 1.0,
+          ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppConstants.borderRadiusMedium),
-          borderSide: BorderSide.none,
+          borderSide: BorderSide(
+            color: AppConstants.dividerColor,
+            width: 1.0,
+          ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppConstants.borderRadiusMedium),
           borderSide: BorderSide(
-            color: AppConstants.rsScoreGood,
-            width: 2,
+            color: AppConstants.accentColor,
+            width: 1.5,
           ),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppConstants.borderRadiusMedium),
           borderSide: BorderSide(
             color: AppConstants.errorColor,
-            width: 1,
+            width: 1.0,
           ),
         ),
         contentPadding: EdgeInsets.symmetric(
