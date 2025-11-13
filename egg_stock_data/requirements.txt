@@ -1,0 +1,2 @@
+# Python dependencies for Firebase data upload
+firebase-admin>=6.0.0

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "296609330187",
+    "project_id": "eggstock-7e57f",
+    "storage_bucket": "eggstock-7e57f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:296609330187:android:8047d5634a47bfa779030e",
+        "android_client_info": {
+          "package_name": "com.eggsoft.egg_stock_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC1kChoxvAEPXrTpWp0uVPfEk0gNhaNAZQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

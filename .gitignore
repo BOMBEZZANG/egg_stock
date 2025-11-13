@@ -1,0 +1,209 @@
+# ============================================
+# Python (데이터 수집/처리)
+# ============================================
+
+# 가상환경
+venv/
+env/
+ENV/
+.venv
+
+# Python 캐시
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# ============================================
+# 민감한 정보 (절대 업로드 금지!) 🔒
+# ============================================
+
+# Firebase 서비스 계정 키
+serviceAccountKey.json
+*service-account*.json
+firebase-adminsdk-*.json
+
+# 환경 변수
+.env
+.env.local
+.env.*.local
+
+# API 키
+**/config/api_keys.dart
+**/lib/config/secrets.dart
+
+# ============================================
+# 대용량 데이터 파일
+# ============================================
+
+# JSON 데이터 (용량 큰 파일들)
+market_data.json
+rs_scores_complete.json
+
+# 중간 데이터 (선택적 - 필요하면 주석 해제)
+# sector_data.json
+
+# CSV, Excel 데이터
+*.csv
+*.xlsx
+*.xls
+
+# 로그 파일
+*.log
+logs/
+
+# ============================================
+# Flutter & Dart
+# ============================================
+
+# Flutter 빌드 파일
+**/build/
+**/android/app/build/
+**/ios/Flutter/App.framework
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+
+# Flutter 도구
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/.pub-cache/
+**/.pub/
+
+# Generated files
+**/generated_plugin_registrant.dart
+**/*.g.dart
+**/*.freezed.dart
+**/lib/generated/
+
+# Symbolication related
+**/app.*.symbols
+
+# Obfuscation related
+**/app.*.map.json
+
+# ============================================
+# Android
+# ============================================
+
+# Android Studio
+**/.idea/
+**/.gradle/
+**/local.properties
+**/*.iml
+**/*.ipr
+**/*.iws
+
+# Android Build
+**/android/**/gradle-wrapper.jar
+**/android/.gradle
+**/android/captures/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/local.properties
+**/android/**/GeneratedPluginRegistrant.java
+**/android/key.properties
+
+# Firebase (민감한 정보 포함 시 제외)
+# **/android/app/google-services.json
+
+# ============================================
+# iOS
+# ============================================
+
+# iOS Build
+**/ios/**/*.mode1v3
+**/ios/**/*.mode2v3
+**/ios/**/*.moved-aside
+**/ios/**/*.pbxuser
+**/ios/**/*.perspectivev3
+**/ios/**/*sync/
+**/ios/**/.sconsign.dblite
+**/ios/**/.tags*
+**/ios/**/.vagrant/
+**/ios/**/DerivedData/
+**/ios/**/Icon?
+**/ios/**/Pods/
+**/ios/**/.symlinks/
+**/ios/**/profile
+**/ios/**/xcuserdata
+**/ios/.generated/
+**/ios/Flutter/App.framework
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/app.flx
+**/ios/Flutter/app.zip
+**/ios/Flutter/flutter_assets/
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/ServiceDefinitions.json
+**/ios/Runner/GeneratedPluginRegistrant.*
+
+# Firebase (민감한 정보 포함 시 제외)
+# **/ios/Runner/GoogleService-Info.plist
+
+# ============================================
+# IDE & Editors
+# ============================================
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# IntelliJ / Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+.idea_modules/
+
+# Xcode
+*.xcodeproj
+!default.xcodeproj
+*.xcworkspace
+!default.xcworkspace
+
+# ============================================
+# OS
+# ============================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+
+# ============================================
+# 기타
+# ============================================
+
+# Coverage
+coverage/
+*.lcov
+
+# Test
+test/.test_coverage.dart
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Archives
+*.zip
+*.tar.gz
+*.rar

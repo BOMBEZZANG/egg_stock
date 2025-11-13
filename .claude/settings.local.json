@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter pub get:*)",
+      "Bash(python3:*)",
+      "Bash(flutter run:*)",
+      "Bash(flutter analyze:*)",
+      "Bash(lib/screens/home/home_screen_temp.dart)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
