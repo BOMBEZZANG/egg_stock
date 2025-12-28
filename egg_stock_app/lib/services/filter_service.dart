@@ -94,7 +94,7 @@ class FilterService {
   /// Search stocks by name or ticker
   ///
   /// Searches in Korean name and ticker code.
-  /// Case-insensitive for ticker, exact match for Korean name.
+  /// Case-insensitive for both ticker and name.
   static List<Stock> searchStocks(List<Stock> stocks, String query) {
     if (query.isEmpty) {
       return stocks;
@@ -106,23 +106,23 @@ class FilterService {
       // Search by ticker (case-insensitive)
       final tickerMatch = stock.ticker.toLowerCase().contains(lowercaseQuery);
 
-      // Search by name (Korean, case-sensitive exact match or contains)
-      final nameMatch = stock.name.contains(query.trim());
+      // Search by name (case-insensitive)
+      final nameMatch = stock.name.toLowerCase().contains(lowercaseQuery);
 
       return tickerMatch || nameMatch;
     }).toList();
   }
 
-  /// Search stocks by name only
+  /// Search stocks by name only (case-insensitive)
   static List<Stock> searchByName(List<Stock> stocks, String query) {
     if (query.isEmpty) {
       return stocks;
     }
 
-    final trimmedQuery = query.trim();
+    final lowercaseQuery = query.toLowerCase().trim();
 
     return stocks.where((stock) {
-      return stock.name.contains(trimmedQuery);
+      return stock.name.toLowerCase().contains(lowercaseQuery);
     }).toList();
   }
 

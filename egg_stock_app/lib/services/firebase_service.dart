@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/stock.dart';
 import '../models/rs_metadata.dart';
+import '../models/rs_history_point.dart';
 import '../config/firebase_config.dart';
 
 /// Firebase service for fetching stock data from Firestore
@@ -230,6 +231,57 @@ class FirebaseService {
       }).toList();
     } catch (e) {
       throw Exception('Failed to search stocks: $e');
+    }
+  }
+
+  // ==================== Fetch RS History ====================
+
+  /// Fetch RS score history for a stock (last 90 days)
+  ///
+  /// Returns a list of RsHistoryPoint sorted by date ascending (oldest first).
+  /// This enables visualization of RS score trends over time.
+  Future<List<RsHistoryPoint>> fetchRsHistory(String ticker) async {
+    try {
+      print('[DEBUG] Fetching RS history for $ticker');
+
+      // First try without orderBy to avoid index issues
+      final querySnapshot = await _firestore
+          .collection('stocks')
+          .doc(ticker)
+          .collection('rs_history')
+          .limit(90)
+          .get(const GetOptions(source: Source.serverAndCache));
+
+      print('[DEBUG] Found ${querySnapshot.docs.length} documents');
+
+      if (querySnapshot.docs.isEmpty) {
+        print('[DEBUG] No documents found for $ticker');
+        return [];
+      }
+
+      // Print first document for debugging
+      if (querySnapshot.docs.isNotEmpty) {
+        final firstDoc = querySnapshot.docs.first;
+        print('[DEBUG] First doc ID: ${firstDoc.id}');
+        print('[DEBUG] First doc data: ${firstDoc.data()}');
+      }
+
+      final history = querySnapshot.docs.map((doc) {
+        final data = doc.data();
+        return RsHistoryPoint.fromJson(data);
+      }).toList();
+
+      // Sort by date manually (handles mixed date formats)
+      history.sort((a, b) => a.date.compareTo(b.date));
+
+      print('[DEBUG] Parsed ${history.length} history points');
+      return history;
+    } on FirebaseException catch (e) {
+      print('[DEBUG] FirebaseException: ${e.code} - ${e.message}');
+      throw _handleFirebaseException(e);
+    } catch (e) {
+      print('[DEBUG] Error fetching RS history: $e');
+      throw Exception('Failed to fetch RS history: $e');
     }
   }
 

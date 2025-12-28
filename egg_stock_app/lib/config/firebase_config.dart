@@ -1,5 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import '../firebase_options.dart';
 
 /// Firebase configuration and initialization
@@ -11,6 +12,8 @@ class FirebaseConfig {
   FirebaseConfig._();
 
   static FirebaseFirestore? _firestore;
+  static FirebaseAnalytics? _analytics;
+  static FirebaseAnalyticsObserver? _analyticsObserver;
 
   /// Initialize Firebase with default options
   ///
@@ -23,10 +26,22 @@ class FirebaseConfig {
 
       // Configure Firestore settings
       _configureFirestore();
+
+      // Initialize Analytics
+      _initializeAnalytics();
     } catch (e) {
       // Re-throw to be handled by caller
       rethrow;
     }
+  }
+
+  /// Initialize Firebase Analytics
+  static void _initializeAnalytics() {
+    _analytics = FirebaseAnalytics.instance;
+    _analyticsObserver = FirebaseAnalyticsObserver(analytics: _analytics!);
+
+    // Enable analytics collection
+    _analytics!.setAnalyticsCollectionEnabled(true);
   }
 
   /// Configure Firestore with performance settings
@@ -96,5 +111,62 @@ class FirebaseConfig {
   static Future<void> terminate() async {
     await firestore.terminate();
     _firestore = null;
+    _analytics = null;
+    _analyticsObserver = null;
+  }
+
+  // ==================== Analytics ====================
+
+  /// Get Analytics instance
+  static FirebaseAnalytics get analytics {
+    if (_analytics == null) {
+      throw Exception(
+        'Analytics not initialized. Call FirebaseConfig.initialize() first.',
+      );
+    }
+    return _analytics!;
+  }
+
+  /// Get Analytics Observer for navigation tracking
+  static FirebaseAnalyticsObserver get analyticsObserver {
+    if (_analyticsObserver == null) {
+      throw Exception(
+        'Analytics not initialized. Call FirebaseConfig.initialize() first.',
+      );
+    }
+    return _analyticsObserver!;
+  }
+
+  /// Log custom event
+  static Future<void> logEvent({
+    required String name,
+    Map<String, Object>? parameters,
+  }) async {
+    await analytics.logEvent(
+      name: name,
+      parameters: parameters,
+    );
+  }
+
+  /// Log screen view
+  static Future<void> logScreenView({
+    required String screenName,
+    String? screenClass,
+  }) async {
+    await analytics.logScreenView(
+      screenName: screenName,
+      screenClass: screenClass,
+    );
+  }
+
+  /// Set user property
+  static Future<void> setUserProperty({
+    required String name,
+    required String? value,
+  }) async {
+    await analytics.setUserProperty(
+      name: name,
+      value: value,
+    );
   }
 }

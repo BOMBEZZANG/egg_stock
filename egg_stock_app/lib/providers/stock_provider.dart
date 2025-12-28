@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/stock.dart';
 import '../models/rs_metadata.dart';
 import '../models/rs_filter.dart';
+import '../models/rs_history_point.dart';
 import '../services/firebase_service.dart';
 import '../services/filter_service.dart';
 
@@ -160,6 +161,18 @@ final singleStockProvider =
     FutureProvider.family<Stock?, String>((ref, ticker) async {
   final firebaseService = ref.watch(firebaseServiceProvider);
   return firebaseService.fetchStock(ticker);
+});
+
+// ==================== RS History Provider ====================
+
+/// Provider for RS score history (90-day trend)
+///
+/// Fetches the RS score history for a specific stock to enable trend visualization.
+/// Usage: ref.watch(rsHistoryProvider('005930'))
+final rsHistoryProvider =
+    FutureProvider.family<List<RsHistoryPoint>, String>((ref, ticker) async {
+  final firebaseService = ref.watch(firebaseServiceProvider);
+  return firebaseService.fetchRsHistory(ticker);
 });
 
 // ==================== Filter Statistics Provider ====================

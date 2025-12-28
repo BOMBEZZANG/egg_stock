@@ -5,6 +5,7 @@ import '../../utils/constants.dart';
 import '../../widgets/loading_indicator.dart';
 import '../../widgets/error_widget.dart';
 import 'widgets/rs_information_card.dart';
+import 'widgets/rs_trend_chart.dart';
 import 'widgets/quarterly_returns_card.dart';
 import 'widgets/company_information_card.dart';
 import 'widgets/trading_information_card.dart';
@@ -41,6 +42,12 @@ class DetailScreen extends ConsumerWidget {
               children: [
                 // RS Information Card
                 RSInformationCard(stock: stock),
+
+                // RS Trend Chart (90-day history)
+                RsTrendChart(
+                  ticker: stock.ticker,
+                  currentRsScore: stock.rsScore,
+                ),
 
                 // Quarterly Returns Card
                 QuarterlyReturnsCard(stock: stock),
